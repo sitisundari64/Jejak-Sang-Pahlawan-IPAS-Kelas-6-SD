@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Interaktif IPAS Kelas VI – Bab 3: Jejak Sang Pahlawan</title>
+<style>
+  :root {
+    --primary: #c81e1e;
+    --primary-dark: #9b1c1c;
+    --primary-light: #fde8e8;
+    --secondary: #1e429f;
+    --secondary-light: #e1effe;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #057a55;
+    --success-light: #def7ec;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --text-muted: #4b5563;
+    --border: #e5e7eb;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #fff5f5 0%, #f0f7ff 50%, #fffbeb 100%);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header & Topbar */
+  header.app-header {
+    background: linear-gradient(120deg, #b91c1c 0%, #991b1b 55%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: inline-block;
+    margin-bottom: 3px;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-top {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-top:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* Progress Strip */
+  .progress-bar-wrap {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+  }
+
+  .progress-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .progress-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--secondary);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    min-width: 160px;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981);
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .progress-pct {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--primary);
+    min-width: 42px;
+    text-align: right;
+  }
+
+  /* Navigation Pills */
+  nav.module-nav {
+    max-width: 1120px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-pill {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .nav-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(200, 30, 30, 0.25);
+  }
+
+  .nav-pill .done-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: none;
+  }
+
+  .nav-pill.completed .done-dot {
+    display: inline-block;
+  }
+
+  /* Main Container */
+  main.container {
+    max-width: 1120px;
+    width: 100%;
+    margin: 18px auto 36px;
+    padding: 0 16px;
+    flex: 1;
+  }
+
+  .view-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    margin-bottom: 20px;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #fff1f2 0%, #eff6ff 100%);
+    border: 2px solid #fecdd3;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-tag.blue {
+    background: var(--secondary-light);
+    color: var(--secondary);
+  }
+
+  .section-tag.amber {
+    background: var(--accent-light);
+    color: #92400e;
+  }
+
+  .section-tag.green {
+    background: var(--success-light);
+    color: var(--success);
+  }
+
+  h1.page-title {
+    font-size: 1.85rem;
+    color: #111827;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  h2.card-title {
+    font-size: 1.35rem;
+    color: #111827;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  h3.sub-title {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin: 16px 0 8px;
+  }
+
+  p {
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  /* Zone Cards on Home */
+  .zone-card {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .zone-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 20px rgba(200, 30, 30, 0.12);
+  }
+
+  .zone-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  /* Interactive Concept Map */
+  .cmap-branches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .cmap-node {
+    border-radius: var(--radius-md);
+    padding: 16px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .cmap-node.node-red {
+    background: #fef2f2;
+    border-color: #fecaca;
+  }
+
+  .cmap-node.node-blue {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+  }
+
+  .cmap-node.node-amber {
+    background: #fffbeb;
+    border-color: #fde68a;
+  }
+
+  .cmap-node:hover, .cmap-node.active {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cmap-detail {
+    margin-top: 14px;
+    padding: 16px;
+    background: #f8fafc;
+    border-left: 5px solid var(--secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+
+  table.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  table.styled-table th {
+    background: var(--secondary);
+    color: #ffffff;
+    text-align: left;
+    padding: 11px 14px;
+    font-weight: 700;
+  }
+
+  table.styled-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  table.styled-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Info & Highlight Boxes */
+  .callout {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    margin: 14px 0;
+    border-left: 5px solid var(--primary);
+    background: #fff5f5;
+  }
+
+  .callout.blue {
+    border-left-color: var(--secondary);
+    background: #eff6ff;
+  }
+
+  .callout.amber {
+    border-left-color: var(--accent);
+    background: #fffbeb;
+  }
+
+  .callout.green {
+    border-left-color: var(--success);
+    background: #ecfdf5;
+  }
+
+  /* Critic Cards & Hero Cards */
+  .critic-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .critic-card:hover, .critic-card.selected {
+    border-color: var(--secondary);
+    background: #eff6ff;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .hero-item {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .hero-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero-region {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--accent-light);
+    color: #92400e;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: #ffffff;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: #ffffff;
+  }
+
+  .btn-secondary:hover {
+    background: #1e3a8a;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #ffffff;
+  }
+
+  .btn-success:hover {
+    background: #046c4e;
+  }
+
+  .btn-outline {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: var(--text);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .bottom-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px dashed #e2e8f0;
+  }
+
+  /* Interactive Toggle Switch */
+  .toggle-group {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .toggle-opt {
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .toggle-opt.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Guided Practice & Quiz Styles */
+  .step-indicator {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .step-dot {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+  }
+
+  .step-dot.active {
+    background: var(--secondary);
+    color: #ffffff;
+  }
+
+  .step-dot.answered-ok {
+    background: var(--success-light);
+    color: var(--success);
+    border: 1.5px solid var(--success);
+  }
+
+  .option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .option-btn {
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .option-btn:hover {
+    border-color: var(--secondary);
+    background: #f8fafc;
+  }
+
+  .option-btn.selected {
+    border-color: var(--secondary);
+    background: #eff6ff;
+    color: var(--secondary);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-light);
+    color: #065f46;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .diff-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .diff-mudah { background: #def7ec; color: #03543f; }
+  .diff-sedang { background: #fef3c7; color: #92400e; }
+  .diff-sulit { background: #fde8e8; color: #9b1c1c; }
+
+  .quiz-question-box {
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #ffffff;
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  select.match-select, input.short-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 2px solid #cbd5e1;
+    font-size: 0.94rem;
+    font-family: inherit;
+    background: #ffffff;
+  }
+
+  select.match-select:focus, input.short-input:focus {
+    outline: none;
+    border-color: var(--secondary);
+  }
+
+  /* Score Summary Box */
+  .score-hero {
+    text-align: center;
+    padding: 26px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 100%);
+    border: 2px solid #bfdbfe;
+    margin-bottom: 20px;
+  }
+
+  .score-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 8px solid var(--secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .score-number {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--secondary);
+    line-height: 1;
+  }
+
+  /* Checklist Item */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--success);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    max-width: 540px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* Watermark & Footer */
+  footer.app-footer {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 0.88rem;
+    margin-top: auto;
+  }
+
+  .watermark-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fde68a;
+    margin-top: 4px;
+  }
+
+  /* Print Styles */
+  .print-only-sheet {
+    display: none;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt;
+    }
+    header.app-header,
+    .progress-bar-wrap,
+    nav.module-nav,
+    main.container,
+    footer.app-footer,
+    .modal-backdrop {
+      display: none !important;
+    }
+    .print-only-sheet {
+      display: block !important;
+      padding: 12px;
+    }
+    .print-header {
+      border-bottom: 3px double #000;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .print-box {
+      border: 1px solid #444;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      page-break-inside: avoid;
+    }
+    .print-watermark {
+      margin-top: 18px;
+      text-align: right;
+      font-style: italic;
+      font-weight: bold;
+      border-top: 1px solid #666;
+      padding-top: 6px;
+    }
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 860px) {
+    .hero-banner {
+      grid-template-columns: 1fr;
+    }
+    .grid-3, .cmap-branches {
+      grid-template-columns: 1fr;
+    }
+    .grid-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-4, .match-row {
+      grid-template-columns: 1fr;
+    }
+    h1.page-title {
+      font-size: 1.45rem;
+    }
+    .brand-title {
+      font-size: 1.08rem;
+    }
+    .card {
+      padding: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-container">
+    <div class="brand-area">
+      <!-- Embedded SVG Emblem -->
+      <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#FFFFFF" fill-opacity="0.15" stroke="#FDE68A" stroke-width="2"/>
+        <path d="M24 9L28.2 17.6L37.7 19L30.8 25.7L32.4 35.1L24 30.7L15.6 35.1L17.2 25.7L10.3 19L19.8 17.6L24 9Z" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <span class="brand-badge">IPAS SD/MI KELAS VI • BAB 3</span>
+        <div class="brand-title">Jejak Sang Pahlawan</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-top" onclick="switchView('home')" title="Kembali ke Menu Utama">🏠 Menu Utama</button>
+      <button class="btn-top" onclick="window.print()" title="Cetak Ringkasan Materi">🖨️ Cetak Materi</button>
+      <button class="btn-top" onclick="openIdentityModal()" title="Ubah Nama Guru & Sekolah">✏️ Identitas</button>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <span class="progress-label">Progres Belajar:</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="globalProgressFill"></div>
+    </div>
+    <span class="progress-pct" id="globalProgressText">0%</span>
+  </div>
+</div>
+
+<!-- NAVIGATION PILLS -->
+<nav class="module-nav" aria-label="Navigasi Materi">
+  <button class="nav-pill active" id="pill-home" onclick="switchView('home')">🗺️ Peta Belajar</button>
+  <button class="nav-pill" id="pill-sub-a" onclick="switchView('sub-a')"><span class="done-dot"></span>A. Masa Penjajahan</button>
+  <button class="nav-pill" id="pill-sub-b" onclick="switchView('sub-b')"><span class="done-dot"></span>B. Pahlawan Daerahku</button>
+  <button class="nav-pill" id="pill-sub-c" onclick="switchView('sub-c')"><span class="done-dot"></span>C. Jejak di Masa Kini</button>
+  <button class="nav-pill" id="pill-latihan" onclick="switchView('latihan')"><span class="done-dot"></span>🎯 Latihan Terbimbing</button>
+  <button class="nav-pill" id="pill-uji" onclick="switchView('uji')"><span class="done-dot"></span>🏆 Uji Pemahaman</button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <!-- ==================== VIEW: HOME / IDENTITAS & PETA PEMBELAJARAN ==================== -->
+  <section id="view-home" class="view-section active">
+    <div class="card hero-banner">
+      <div>
+        <span class="section-tag">Identitas & Tujuan Pembelajaran</span>
+        <h1 class="page-title">Menelusuri Jejak Perjuangan Pahlawan Bangsa</h1>
+        <p>Selamat datang, Peneliti Cilik Kelas VI! Pada <strong>Bab 3: Jejak Sang Pahlawan</strong> (Buku IPAS SD/MI Kelas VI Edisi Revisi 2025, hlm. 61–86), kamu akan meninjau sejarah perjuangan para pahlawan di daerahmu serta mengidentifikasi dampak perjuangan mereka terhadap kehidupan kita di masa kini.</p>
+        <div class="callout amber" style="margin-bottom:14px;">
+          <strong>Pertanyaan Esensial:</strong><br>
+          1. Apakah kamu mengenal pahlawan di daerahmu?<br>
+          2. Siapa dan apa kontribusi mereka pada peristiwa bersejarah di daerahmu?
+        </div>
+        <button class="btn btn-primary" onclick="switchView('sub-a')">Mulai Petualangan Belajar 🚀</button>
+      </div>
+      <div style="text-align:center;">
+        <!-- Embedded SVG Illustration: Pahlawan & Nusantara -->
+        <svg viewBox="0 0 320 240" width="100%" style="max-width:300px;" role="img" aria-label="Ilustrasi Semangat Kepahlawanan">
+          <rect x="10" y="10" width="300" height="220" rx="20" fill="#FFFFFF" stroke="#FECDD3" stroke-width="3"/>
+          <!-- Sun rays -->
+          <circle cx="160" cy="115" r="68" fill="#FEF3C7"/>
+          <!-- Flag Pole -->
+          <rect x="86" y="42" width="6" height="158" rx="3" fill="#78350F"/>
+          <circle cx="89" cy="39" r="6" fill="#F59E0B"/>
+          <!-- Merah Putih Flag -->
+          <path d="M92 46 Q145 36 196 48 L196 76 Q145 64 92 74 Z" fill="#DC2626"/>
+          <path d="M92 74 Q145 64 196 76 L196 104 Q145 92 92 102 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+          <!-- Student Character -->
+          <circle cx="222" cy="126" r="22" fill="#FDBA74"/>
+          <path d="M202 120 Q222 98 242 120" fill="#1E293B"/>
+          <circle cx="215" cy="125" r="2.5" fill="#1E293B"/>
+          <circle cx="229" cy="125" r="2.5" fill="#1E293B"/>
+          <path d="M216 134 Q222 140 228 134" stroke="#9A3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Uniform -->
+          <path d="M196 152 L248 152 L254 200 L190 200 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M217 152 L227 152 L225 178 L222 183 L219 178 Z" fill="#DC2626"/>
+          <!-- Salute arm -->
+          <path d="M196 156 L176 128 L198 118" stroke="#FDBA74" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Ground -->
+          <ellipse cx="160" cy="204" rx="115" ry="10" fill="#DBEAFE"/>
+          <text x="160" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">10 NOVEMBER • HARI PAHLAWAN</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ZONA BELAJAR -->
+    <div class="card">
+      <h2 class="card-title">🧭 Peta Jalur Pembelajaran</h2>
+      <p>Pilih tahapan belajar di bawah ini secara berurutan untuk menuntaskan seluruh kompetensi Bab 3:</p>
+      <div class="grid-3">
+        <div class="zone-card" onclick="switchView('sub-a')">
+          <div>
+            <div class="zone-icon" style="background:#fee2e2; color:#b91c1c;">📜</div>
+            <span class="section-tag">Subbab A</span>
+            <h3 style="margin-bottom:6px; font-size:1.05rem;">Daerahku di Masa Penjajahan</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Sistem Tanam Paksa (Cultuurstelsel), kritik tokoh Belanda, dan Politik Etis (Trias Van Deventer).</p>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--primary);">Pelajari Subbab A →</span>
+        </div>
+
+        <div class="zone-card" onclick="switchView('sub-b')">
+          <div>
+            <div class="zone-icon" style="background:#dbeafe; color:#1e40af;">🎖️</div>
+            <span class="section-tag blue">Subbab B</span>
+            <h3 style="margin-bottom:6px; font-size:1.05rem;">Para Pahlawan Daerahku</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Syarat Pahlawan Nasional dan kisah heroik para pahlawan dari berbagai penjuru Nusantara.</p>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--secondary);">Pelajari Subbab B →</span>
+        </div>
+
+        <div class="zone-card" onclick="switchView('sub-c')">
+          <div>
+            <div class="zone-icon" style="background:#fef3c7; color:#92400e;">🇮🇩</div>
+            <span class="section-tag amber">Subbab C</span>
+            <h3 style="margin-bottom:6px; font-size:1.05rem;">Jejak Mereka di Masa Kini</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Deklarasi Djuanda, Tut Wuri Handayani, Puskesmas, dan 7 cara menghargai jasa pahlawan.</p>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:#b45309;">Pelajari Subbab C →</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="zone-card" onclick="switchView('latihan')" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div>
+            <div class="zone-icon" style="background:#dcfce7; color:#15803d;">🎯</div>
+            <span class="section-tag green">Praktik Bertahap</span>
+            <h3 style="margin-bottom:6px; font-size:1.05rem;">Latihan Terbimbing (6 Tahap)</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Dilengkapi petunjuk pengerjaan, kunci jawaban, dan pembahasan langsung setelah menjawab.</p>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--success);">Mulai Latihan →</span>
+        </div>
+
+        <div class="zone-card" onclick="switchView('uji')" style="background:#eff6ff; border-color:#bfdbfe;">
+          <div>
+            <div class="zone-icon" style="background:#dbeafe; color:#1d4ed8;">🏆</div>
+            <span class="section-tag blue">Evaluasi Akhir</span>
+            <h3 style="margin-bottom:6px; font-size:1.05rem;">Uji Pemahaman (15 Soal Acak)</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Soal tingkat Mudah, Sedang, dan Sulit dalam bentuk Pilihan Ganda, Benar-Salah, Menjodohkan, dan Isian Singkat.</p>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--secondary);">Mulai Ujian →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PETA KONSEP INTERAKTIF -->
+    <div class="card">
+      <h2 class="card-title">🧠 Peta Konsep Interaktif: Pahlawan Daerah Setempat</h2>
+      <p>Klik pada masing-masing cabang peta konsep berikut untuk melihat rincian pokok bahasannya:</p>
+      <div style="text-align:center; margin:10px 0;">
+        <span style="display:inline-block; background:var(--secondary); color:#fff; font-weight:800; padding:10px 24px; border-radius:999px; box-shadow:var(--shadow-sm);">
+          PAHLAWAN DAERAH SETEMPAT
+        </span>
+      </div>
+      <div class="cmap-branches">
+        <div class="cmap-node node-red active" onclick="showConceptBranch(0, this)">
+          <strong>1. Perjuangan Pahlawan</strong>
+          <p style="font-size:0.85rem; margin:4px 0 0; color:var(--text-muted);">Tujuan, bentuk perjuangan, dan tokoh pahlawan setempat.</p>
+        </div>
+        <div class="cmap-node node-blue" onclick="showConceptBranch(1, this)">
+          <strong>2. Dampak Bagi Sosial Budaya</strong>
+          <p style="font-size:0.85rem; margin:4px 0 0; color:var(--text-muted);">Perubahan ekonomi, sosial, budaya, dan pendidikan.</p>
+        </div>
+        <div class="cmap-node node-amber" onclick="showConceptBranch(2, this)">
+          <strong>3. Inspirasi dari Pahlawan</strong>
+          <p style="font-size:0.85rem; margin:4px 0 0; color:var(--text-muted);">Nilai-nilai kepahlawanan dan jasa bagi daerah.</p>
+        </div>
+      </div>
+      <div class="cmap-detail" id="cmapDetailBox">
+        <strong>Cabang 1 – Perjuangan Pahlawan:</strong> Meliputi pemahaman tentang tujuan perjuangan mengusir penjajah, bentuk perjuangan (perlawanan bersenjata, diplomasi, organisasi, dan pendidikan), serta pengenalan tokoh-tokoh pahlawan dari berbagai daerah di Indonesia.
+      </div>
+      <div style="margin-top:14px;">
+        <strong>Kata Kunci Bab 3:</strong>
+        <span class="section-tag">sejarah</span>
+        <span class="section-tag blue">dampak perjuangan</span>
+        <span class="section-tag amber">tokoh</span>
+        <span class="section-tag green">pahlawan</span>
+      </div>
+    </div>
+
+    <!-- KISI-KISI PEMBELAJARAN -->
+    <div class="card">
+      <h2 class="card-title">📋 Kisi-Kisi Materi & Kompetensi</h2>
+      <div class="table-wrap">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Subbab</th>
+              <th style="width:32%;">Materi Pokok</th>
+              <th style="width:50%;">Indikator Ketercapaian Tujuan Pembelajaran</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A. Daerahku di Masa Penjajahan</strong></td>
+              <td>Sistem Tanam Paksa (<em>Cultuurstelsel</em>), Kritik Tokoh Belanda, dan Politik Etis (<em>Trias Van Deventer</em>)</td>
+              <td>
+                • Menjelaskan alasan bangsa asing menjajah Indonesia.<br>
+                • Mengidentifikasi aturan dan dampak <em>Cultuurstelsel</em> bagi rakyat.<br>
+                • Menyebutkan 3 tokoh Belanda pengkritik tanam paksa dan isi kebijakan <em>Trias Van Deventer</em> (irigasi, edukasi, emigrasi).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>B. Para Pahlawan Daerahku</strong></td>
+              <td>Syarat Pahlawan Nasional dan Profil Perjuangan Tokoh Daerah</td>
+              <td>
+                • Menjelaskan 3 syarat seseorang dianugerahi gelar Pahlawan Nasional.<br>
+                • Mengidentifikasi asal daerah serta bentuk perjuangan para Pahlawan Nasional Nusantara.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>C. Jejak Mereka di Masa Kini</strong></td>
+              <td>Warisan Pahlawan Masa Kini & Cara Menghargai Jasa Pahlawan</td>
+              <td>
+                • Menganalisis manfaat Deklarasi Djuanda, semboyan <em>Tut Wuri Handayani</em>, dan Puskesmas bagi kehidupan masa kini.<br>
+                • Menerapkan sikap meneladani dan menghargai jasa pahlawan dalam kehidupan sehari-hari.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: SUBBAB A ==================== -->
+  <section id="view-sub-a" class="view-section">
+    <div class="card">
+      <span class="section-tag">Subbab A • Hlm. 63–68</span>
+      <h1 class="page-title">Daerahku di Masa Penjajahan</h1>
+      <p>Letak geografis Indonesia yang strategis serta kekayaan sumber daya alam yang melimpah menjadi alasan utama bangsa-bangsa asing seperti <strong>Portugis, Spanyol, Belanda, dan Jepang</strong> berlomba-lomba untuk menguasai wilayah Indonesia.</p>
+
+      <h3 class="sub-title">1. Sistem Tanam Paksa (<em>Cultuurstelsel</em>)</h3>
+      <p>Pada masa penjajahan Belanda, pemerintah Hindia Belanda menerapkan kebijakan <strong>Sistem Tanam Paksa (<em>Cultuurstelsel</em>)</strong>. Melalui kebijakan ini:</p>
+      <ul style="margin-left:20px; margin-bottom:14px;">
+        <li>Rakyat Indonesia diwajibkan menanam tanaman ekspor yang laku di pasar dunia, seperti <strong>kopi, teh, nila, kakao, dan tebu</strong>.</li>
+        <li>Rakyat harus menyerahkan <strong>20% dari hasil panennya</strong> kepada pemerintah Hindia Belanda.</li>
+        <li>Bagi rakyat yang tidak memiliki lahan pertanian, mereka diwajibkan bekerja di perkebunan-perkebunan milik Belanda.</li>
+      </ul>
+
+      <!-- Embedded SVG Diagram: Cultuurstelsel & Trias Van Deventer -->
+      <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:16px; margin:16px 0;">
+        <div style="font-weight:800; color:var(--secondary); margin-bottom:10px; text-align:center;">
+          Diagram Alur: Dari Tanam Paksa Menuju Politik Etis (Trias Van Deventer)
+        </div>
+        <svg viewBox="0 0 760 210" width="100%" role="img" aria-label="Diagram Alur Politik Etis">
+          <!-- Box 1 -->
+          <rect x="10" y="35" width="205" height="140" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="112" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#991B1B">1. TANAM PAKSA</text>
+          <text x="112" y="80" text-anchor="middle" font-size="11" fill="#7F1D1D">(Cultuurstelsel)</text>
+          <text x="112" y="104" text-anchor="middle" font-size="11" fill="#1F2937">• Wajib tanam kopi, teh, nila</text>
+          <text x="112" y="122" text-anchor="middle" font-size="11" fill="#1F2937">• Serahkan 20% hasil panen</text>
+          <text x="112" y="140" text-anchor="middle" font-size="11" fill="#1F2937">• Rakyat menderita &amp; miskin</text>
+
+          <!-- Arrow 1 -->
+          <path d="M222 105 L262 105" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Box 2 -->
+          <rect x="270" y="35" width="205" height="140" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+          <text x="372" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400E">2. KRITIK TOKOH BELANDA</text>
+          <text x="372" y="86" text-anchor="middle" font-size="11" fill="#1F2937">• E. Douwes Dekker (Multatuli)</text>
+          <text x="372" y="106" text-anchor="middle" font-size="11" fill="#1F2937">• C. Th. Van Deventer</text>
+          <text x="372" y="126" text-anchor="middle" font-size="11" fill="#1F2937">• Pieter Brooshooft</text>
+          <text x="372" y="150" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B45309">"Hutang Kehormatan"</text>
+
+          <!-- Arrow 2 -->
+          <path d="M482 105 L522 105" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+          <!-- Box 3 -->
+          <rect x="530" y="20" width="220" height="170" rx="14" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+          <text x="640" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">3. POLITIK ETIS</text>
+          <text x="640" y="63" text-anchor="middle" font-size="11" fill="#1E40AF">(Trias Van Deventer)</text>
+          <rect x="546" y="74" width="188" height="30" rx="6" fill="#FFFFFF"/>
+          <text x="640" y="93" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#047857">💧 Irigasi (Pengairan Sawah)</text>
+          <rect x="546" y="110" width="188" height="30" rx="6" fill="#FFFFFF"/>
+          <text x="640" y="129" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1D4ED8">📚 Edukasi (Sekolah Rakyat)</text>
+          <rect x="546" y="146" width="188" height="30" rx="6" fill="#FFFFFF"/>
+          <text x="640" y="165" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B45309">🚢 Emigrasi (Perpindahan)</text>
+        </svg>
+      </div>
+
+      <h3 class="sub-title">2. Tiga Tokoh Belanda yang Mengkritik Tanam Paksa</h3>
+      <p>Penderitaan rakyat pribumi akibat tanam paksa mendapat kritik keras dari beberapa tokoh Belanda yang peduli pada kemanusiaan. Klik masing-masing kartu di bawah untuk mengetahui peran mereka:</p>
+
+      <div class="grid-3">
+        <div class="critic-card selected" onclick="selectCritic(0, this)">
+          <span class="section-tag">Tokoh 1</span>
+          <h4>Eduard Douwes Dekker (Multatuli)</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Klik untuk baca kisah</p>
+        </div>
+        <div class="critic-card" onclick="selectCritic(1, this)">
+          <span class="section-tag blue">Tokoh 2</span>
+          <h4>Conrad Theodore Van Deventer</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Klik untuk baca kisah</p>
+        </div>
+        <div class="critic-card" onclick="selectCritic(2, this)">
+          <span class="section-tag amber">Tokoh 3</span>
+          <h4>Pieter Brooshooft</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Klik untuk baca kisah</p>
+        </div>
+      </div>
+
+      <div class="callout blue" id="criticDetailBox">
+        <strong>Eduard Douwes Dekker (Nama Pena: Multatuli):</strong> Pernah tinggal di Banten sebagai pegawai pemerintah Belanda. Ia menyaksikan langsung penderitaan rakyat Banten akibat tanam paksa, lalu menulis buku terkenal berjudul <em>Max Havelaar</em> yang membongkar kekejaman tanam paksa kepada masyarakat Eropa.
+      </div>
+
+      <h3 class="sub-title">3. Politik Etis (Politik Balas Budi / <em>Trias Van Deventer</em>)</h3>
+      <p>Menanggapi kritik tersebut, pemerintah Belanda mengeluarkan kebijakan <strong>Politik Etis</strong> atau <strong>Trias Van Deventer</strong> yang terdiri atas tiga program utama:</p>
+      <div class="grid-3">
+        <div class="callout green" style="margin:0;">
+          <strong>1. Irigasi</strong><br>
+          Membangun bendungan dan saluran irigasi untuk meningkatkan kesejahteraan rakyat melalui perbaikan fasilitas pengairan pertanian.
+        </div>
+        <div class="callout blue" style="margin:0;">
+          <strong>2. Edukasi</strong><br>
+          Membentuk sekolah-sekolah rakyat agar pribumi dapat membaca. Terbukanya akses pendidikan ini menjadi <strong>tonggak awal pergerakan nasional</strong> melawan penjajahan.
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>3. Emigrasi</strong><br>
+          Memindahkan sebagian penduduk Jawa dan Madura ke Pulau Sumatra dan pulau lain untuk mengurangi kepadatan penduduk serta menyediakan lahan garapan baru.
+        </div>
+      </div>
+
+      <h3 class="sub-title">4. Bandingkan Kondisi Rakyat: Masa Penjajahan vs Masa Kini</h3>
+      <div class="toggle-group">
+        <button class="toggle-opt active" id="btnEraOld" onclick="toggleEra('old')">🕰️ Masa Penjajahan</button>
+        <button class="toggle-opt" id="btnEraNow" onclick="toggleEra('now')">🌟 Masa Kemerdekaan (Kini)</button>
+      </div>
+      <div id="eraComparisonBox" class="table-wrap"></div>
+
+      <div class="callout" style="margin-top:16px;">
+        <strong>💡 Rangkuman Subbab A:</strong><br>
+        Sistem tanam paksa (<em>Cultuurstelsel</em>) menyengsarakan rakyat karena mewajibkan penanaman komoditas ekspor dan penyerahan 20% hasil panen. Kritik dari Multatuli, Van Deventer, dan Pieter Brooshooft melahirkan <strong>Politik Etis (Trias Van Deventer)</strong>: Irigasi, Edukasi, dan Emigrasi. Melalui bidang edukasi, lahirlah kaum terpelajar yang menggerakkan perjuangan kemerdekaan Indonesia.
+      </div>
+
+      <div class="bottom-nav-bar">
+        <button class="btn btn-outline" onclick="switchView('home')">← Menu Utama</button>
+        <button class="btn btn-success" id="btnDoneSubA" onclick="markComplete('sub-a')">✅ Tandai Subbab A Selesai</button>
+        <button class="btn btn-primary" onclick="switchView('sub-b')">Lanjut ke Subbab B →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: SUBBAB B ==================== -->
+  <section id="view-sub-b" class="view-section">
+    <div class="card">
+      <span class="section-tag blue">Subbab B • Hlm. 69–75</span>
+      <h1 class="page-title">Para Pahlawan Daerahku</h1>
+      <p>Kemerdekaan Indonesia yang kita nikmati saat ini merupakan hasil pengorbanan jiwa, raga, dan harta para pejuang bangsa. Sebagai penghormatan tertinggi, negara menganugerahkan gelar <strong>Pahlawan Nasional</strong> (hingga tahun 2023 tercatat sebanyak <strong>206 pejuang</strong> telah dianugerahi gelar Pahlawan Nasional Indonesia).</p>
+
+      <div class="callout blue">
+        <strong>3 Syarat Seseorang Dianugerahi Gelar Pahlawan Nasional:</strong>
+        <ol style="margin-left:20px; margin-top:6px;">
+          <li>Berjuang melawan penjajahan di wilayah Negara Kesatuan Republik Indonesia.</li>
+          <li>Gugur atau meninggal dunia demi membela bangsa dan negara.</li>
+          <li>Semasa hidupnya melakukan tindakan kepahlawanan atau menghasilkan prestasi dan karya luar biasa bagi pembangunan dan kemajuan bangsa dan NKRI.</li>
+        </ol>
+      </div>
+
+      <h3 class="sub-title">Galeri Pahlawan Nasional Nusantara</h3>
+      <p>Saring berdasarkan wilayah atau klik kartu pahlawan untuk membaca detail jasa perjuangannya:</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterHeroes('all', this)">Semua Wilayah (13)</button>
+        <button class="filter-btn" onclick="filterHeroes('sumatera', this)">Sumatera</button>
+        <button class="filter-btn" onclick="filterHeroes('jawa', this)">Jawa</button>
+        <button class="filter-btn" onclick="filterHeroes('kalimantan', this)">Kalimantan</button>
+        <button class="filter-btn" onclick="filterHeroes('nusatenggara', this)">Bali &amp; Nusa Tenggara</button>
+        <button class="filter-btn" onclick="filterHeroes('sulawesi', this)">Sulawesi</button>
+        <button class="filter-btn" onclick="filterHeroes('malukupapua', this)">Maluku &amp; Papua</button>
+      </div>
+
+      <div class="hero-grid" id="heroCardsContainer"></div>
+
+      <h3 class="sub-title" style="margin-top:24px;">Sorotan Tokoh: Mohammad Hatta (Bapak Proklamator &amp; Bapak Koperasi)</h3>
+      <div class="callout amber">
+        <p style="margin-bottom:6px;"><strong>Dr. (H.C.) Drs. H. Mohammad Hatta</strong> lahir di Bukittinggi, Sumatera Barat pada <strong>12 Agustus 1902</strong>. Sejak muda ia tekun membaca buku, rendah hati, dan peka terhadap ketidakadilan penjajah Belanda.</p>
+        <p style="margin-bottom:0;">Saat kuliah di Belanda, Bung Hatta mengubah organisasi mahasiswa <em>Indische Vereeniging</em> menjadi gerakan politik perlawanan dan menerbitkan majalah <em>Indonesia Merdeka</em>. Ia berjuang lewat pemikiran dan tulisan tanpa kekerasan, mendampingi Bung Karno memproklamasikan kemerdekaan, merumuskan pasal konstitusi tentang ekonomi kerakyatan, serta memajukan koperasi hingga dijuluki <strong>Bapak Koperasi Indonesia</strong>.</p>
+      </div>
+
+      <div class="bottom-nav-bar">
+        <button class="btn btn-outline" onclick="switchView('sub-a')">← Subbab A</button>
+        <button class="btn btn-success" id="btnDoneSubB" onclick="markComplete('sub-b')">✅ Tandai Subbab B Selesai</button>
+        <button class="btn btn-primary" onclick="switchView('sub-c')">Lanjut ke Subbab C →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: SUBBAB C ==================== -->
+  <section id="view-sub-c" class="view-section">
+    <div class="card">
+      <span class="section-tag amber">Subbab C • Hlm. 76–86</span>
+      <h1 class="page-title">Jejak Mereka di Masa Kini</h1>
+      <div class="callout" style="font-style:italic;">
+        "Harimau mati meninggalkan belang, gajah mati meninggalkan gading, manusia mati meninggalkan nama."
+      </div>
+      <p>Peribahasa tersebut mengajarkan bahwa setiap orang akan dikenang sesuai dengan perbuatan dan jasanya. Setiap tanggal <strong>10 November</strong> kita memperingati <strong>Hari Pahlawan</strong>. Selain semangat juangnya, para pahlawan mewariskan karya nyata yang sangat bermanfaat bagi kehidupan kita hari ini:</p>
+
+      <h3 class="sub-title">1. Tiga Warisan Nyata Pahlawan di Masa Kini</h3>
+      <div class="grid-3">
+        <div class="callout blue" style="margin:0;">
+          <strong>1) Luas Wilayah Indonesia Nusantara (Deklarasi Djuanda)</strong>
+          <p style="font-size:0.9rem; margin-top:6px;">Sebelum tahun 1957, wilayah laut tiap pulau hanya <strong>3 mil</strong> sehingga laut antarpulau dianggap laut internasional. <strong>Ir. H. Djuanda</strong> mencetuskan <strong>Deklarasi Djuanda (1957)</strong> yang menegaskan laut antarpulau adalah kedaulatan Indonesia, dan diakui PBB pada <strong>1982</strong>.</p>
+        </div>
+        <div class="callout amber" style="margin:0;">
+          <strong>2) Semboyan <em>Tut Wuri Handayani</em></strong>
+          <p style="font-size:0.9rem; margin-top:6px;">Dicetuskan oleh <strong>Ki Hadjar Dewantara</strong>. Artinya seorang pemimpin atau guru harus memberikan dorongan dan motivasi dari belakang kepada muridnya, serta memberi kesempatan setiap individu berkembang secara optimal.</p>
+        </div>
+        <div class="callout green" style="margin:0;">
+          <strong>3) Puskesmas (Pusat Kesehatan Masyarakat)</strong>
+          <p style="font-size:0.9rem; margin-top:6px;">Digagas oleh <strong>Dr. Johannes Leimena</strong> agar fasilitas kesehatan hadir hingga tingkat kelurahan dan kecamatan, sehingga masyarakat mudah berobat dekat dari rumah.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Simulation: Deklarasi Djuanda -->
+      <div style="background:#f0f9ff; border:2px solid #bae6fd; border-radius:14px; padding:18px; margin:18px 0;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <strong style="color:#0369a1; font-size:1.05rem;">🗺️ Simulasi Interaktif: Dampak Deklarasi Djuanda 1957</strong>
+          <div class="toggle-group" style="margin:0;">
+            <button class="toggle-opt active" id="btnSeaBefore" onclick="toggleSeaMap('before')">Sebelum 1957 (3 Mil)</button>
+            <button class="toggle-opt" id="btnSeaAfter" onclick="toggleSeaMap('after')">Sesudah Deklarasi Djuanda</button>
+          </div>
+        </div>
+        <svg id="svgSeaMap" viewBox="0 0 680 210" width="100%" role="img" aria-label="Ilustrasi Perbandingan Wilayah Laut Indonesia">
+          <!-- Ocean background -->
+          <rect x="8" y="8" width="664" height="194" rx="14" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
+          <!-- Territorial Zone highlight -->
+          <g id="seaBeforeGroup">
+            <!-- Separate 3-mile rings around islands -->
+            <ellipse cx="145" cy="100" rx="75" ry="42" fill="#93C5FD" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4"/>
+            <ellipse cx="325" cy="115" rx="85" ry="48" fill="#93C5FD" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4"/>
+            <ellipse cx="515" cy="105" rx="82" ry="44" fill="#93C5FD" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="235" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#DC2626">⚠️ Laut Bebas (Kapal Asing Bebas Masuk)</text>
+            <text x="425" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#DC2626">⚠️ Pulau Terpisah oleh Laut Internasional</text>
+          </g>
+          <g id="seaAfterGroup" style="display:none;">
+            <!-- Unified Nusantara Archipelagic Waters -->
+            <rect x="55" y="34" width="570" height="142" rx="36" fill="#60A5FA" fill-opacity="0.45" stroke="#1D4ED8" stroke-width="3"/>
+            <text x="340" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">🇮🇩 LAUT ANTARPULAU ADALAH WILAYAH KEDAULATAN NKRI</text>
+          </g>
+          <!-- Stylized Islands -->
+          <!-- Sumatera-Jawa -->
+          <path d="M90 78 L145 108 L138 118 L82 88 Z" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+          <path d="M148 124 L212 128 L210 137 L146 133 Z" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+          <!-- Kalimantan -->
+          <path d="M295 82 L345 80 L358 115 L322 132 L290 112 Z" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+          <!-- Sulawesi -->
+          <path d="M385 95 L415 90 L405 112 L422 125 L392 130 L386 112 Z" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+          <!-- Papua -->
+          <path d="M475 92 L555 96 L565 124 L490 122 Z" fill="#16A34A" stroke="#14532D" stroke-width="1.5"/>
+          <text x="340" y="190" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F172A" id="seaMapCaption">
+            Kondisi Sebelum 1957: Batas laut tiap pulau hanya 3 mil dari garis pantai.
+          </text>
+        </svg>
+      </div>
+
+      <h3 class="sub-title">2. 7 Cara Menghargai Jasa Pahlawan dalam Kehidupan Sehari-hari</h3>
+      <p>Sebagai generasi penerus bangsa, centang aksi nyata yang sudah dan akan kamu biasakan setiap hari:</p>
+      <div id="heroActionChecklist">
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>1. Belajar dengan sungguh-sungguh</strong> sebagai wujud syukur atas kebebasan memperoleh pendidikan.</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>2. Meneladani sikap dan perilaku pahlawan</strong> seperti pantang menyerah, berani, bertanggung jawab, dan cinta tanah air.</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>3. Saling menghormati dan menjunjung persaudaraan antar suku bangsa</strong> agar persatuan Indonesia tetap terjaga.</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>4. Mengikuti upacara Hari Pahlawan</strong> dengan khidmat setiap tanggal 10 November.</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>5. Mendoakan para pahlawan</strong> yang telah gugur membela bangsa dan negara.</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>6. Mengenal nama jalan dan bangunan bersejarah</strong> yang dinamai dengan nama pahlawan di daerah kita.</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateActionCount()"> <span><strong>7. Mempelajari kisah-kisah perjuangan pahlawan</strong> melalui buku, novel, komik, maupun film sejarah (seperti film <em>Sang Pencerah</em> tentang K.H. Ahmad Dahlan).</span></label>
+      </div>
+      <div id="actionFeedback" style="font-size:0.9rem; font-weight:700; color:var(--success); margin-top:8px;"></div>
+
+      <div class="bottom-nav-bar">
+        <button class="btn btn-outline" onclick="switchView('sub-b')">← Subbab B</button>
+        <button class="btn btn-success" id="btnDoneSubC" onclick="markComplete('sub-c')">✅ Tandai Subbab C Selesai</button>
+        <button class="btn btn-primary" onclick="switchView('latihan')">Lanjut ke Latihan Terbimbing →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: LATIHAN TERBIMBING ==================== -->
+  <section id="view-latihan" class="view-section">
+    <div class="card">
+      <span class="section-tag green">Latihan Bertahap • Petunjuk &amp; Pembahasan</span>
+      <h1 class="page-title">Latihan Terbimbing: Uji Langkahmu!</h1>
+      <p>Kerjakan 6 soal latihan bertahap berikut. Gunakan tombol <strong>Petunjuk</strong> jika membutuhkan bantuan, lalu klik pilihanmu untuk langsung melihat jawaban dan pembahasannya.</p>
+
+      <div class="step-indicator" id="guidedStepsBar"></div>
+      <div id="guidedCardArea"></div>
+
+      <div class="bottom-nav-bar">
+        <button class="btn btn-outline" onclick="switchView('sub-c')">← Subbab C</button>
+        <button class="btn btn-outline" onclick="switchView('home')">🏠 Menu Utama</button>
+        <button class="btn btn-primary" onclick="switchView('uji')">Lanjut ke Uji Pemahaman →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: UJI PEMAHAMAN ==================== -->
+  <section id="view-uji" class="view-section">
+    <div class="card">
+      <span class="section-tag blue">Penilaian Otomatis • Soal Teracak Setiap Sesi</span>
+      <h1 class="page-title">Uji Pemahaman Bab 3</h1>
+      <p>Jawablah <strong>15 soal berjenjang</strong> (5 Mudah, 5 Sedang, 5 Sulit) dengan variasi Pilihan Ganda, Benar–Salah, Menjodohkan, dan Isian Singkat. Urutan soal dan pilihan jawaban diacak otomatis setiap kali ujian dimulai!</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#f8fafc; padding:12px 16px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:18px;">
+        <div>
+          <label for="studentNameInput" style="font-weight:700; font-size:0.9rem; margin-right:8px;">Nama Peserta Didik:</label>
+          <input type="text" id="studentNameInput" class="short-input" style="max-width:240px; display:inline-block;" placeholder="Ketik namamu di sini...">
+        </div>
+        <button class="btn btn-outline" onclick="initExam(true)">🔀 Acak Ulang Soal</button>
+      </div>
+
+      <div id="examResultArea"></div>
+      <div id="examQuestionsArea"></div>
+
+      <div id="examSubmitBar" style="text-align:center; margin-top:20px;">
+        <button class="btn btn-primary" style="font-size:1.05rem; padding:13px 28px;" onclick="gradeExam()">✅ Periksa &amp; Hitung Nilai Akhir</button>
+      </div>
+
+      <div class="bottom-nav-bar">
+        <button class="btn btn-outline" onclick="switchView('latihan')">← Latihan Terbimbing</button>
+        <button class="btn btn-outline" onclick="switchView('home')">🏠 Kembali ke Menu Utama</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL UBAH IDENTITAS WATERMARK -->
+<div class="modal-backdrop" id="identityModal">
+  <div class="modal-box">
+    <h2 class="card-title">✏️ Sesuaikan Identitas Guru &amp; Sekolah</h2>
+    <p style="font-size:0.9rem; color:var(--text-muted);">Identitas ini akan ditampilkan sebagai watermark pada aplikasi dan lembar cetak materi.</p>
+    <div style="margin-bottom:12px;">
+      <label style="display:block; font-weight:700; margin-bottom:4px;">Nama Guru:</label>
+      <input type="text" id="inputTeacherName" class="short-input" placeholder="Contoh: Siti Sundari, M.Pd.">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label style="display:block; font-weight:700; margin-bottom:4px;">Nama Sekolah:</label>
+      <input type="text" id="inputSchoolName" class="short-input" placeholder="Contoh: SMPN 2 Ganeas / SDN ...">
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeIdentityModal()">Batal</button>
+      <button class="btn btn-primary" onclick="saveIdentity()">Simpan Identitas</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL PAHLAWAN -->
+<div class="modal-backdrop" id="heroModal">
+  <div class="modal-box" id="heroModalContent"></div>
+</div>
+
+<!-- FOOTER WATERMARK -->
+<footer class="app-footer">
+  <div>Modul Pembelajaran Interaktif IPAS Kelas VI SD/MI • Bab 3: Jejak Sang Pahlawan</div>
+  <div class="watermark-pill" id="watermarkDisplay">Dibuat oleh Siti Sundari, M.Pd. – SMPN 2 Ganeas</div>
+</footer>
+
+<!-- PRINT-ONLY SUMMARY SHEET -->
+<div class="print-only-sheet">
+  <div class="print-header">
+    <h2>RINGKASAN MATERI IPAS SD/MI KELAS VI</h2>
+    <h3>BAB 3: JEJAK SANG PAHLAWAN</h3>
+    <p>Sumber: Buku Siswa IPAS Kelas VI Edisi Revisi 2025 (Kemendikdasmen)</p>
+  </div>
+  <div class="print-box">
+    <strong>Tujuan Pembelajaran:</strong> Meninjau sejarah perjuangan para pahlawan daerah serta mengidentifikasi dampak perjuangan mereka terhadap perkembangan daerah masa kini.
+  </div>
+  <div class="print-box">
+    <strong>A. Daerahku di Masa Penjajahan</strong><br>
+    • <strong>Sistem Tanam Paksa (Cultuurstelsel):</strong> Rakyat diwajibkan menanam tanaman ekspor (kopi, teh, nila, kakao, tebu) dan menyerahkan 20% hasilnya kepada pemerintah Hindia Belanda.<br>
+    • <strong>Tokoh Kritis Belanda:</strong> Eduard Douwes Dekker/Multatuli (<em>Max Havelaar</em>), Conrad Theodore Van Deventer (<em>Hutang Kehormatan</em>), dan Pieter Brooshooft.<br>
+    • <strong>Politik Etis (Trias Van Deventer):</strong> (1) <em>Irigasi</em> (pengairan pertanian), (2) <em>Edukasi</em> (sekolah rakyat sebagai tonggak pergerakan nasional), dan (3) <em>Emigrasi</em> (perpindahan penduduk).
+  </div>
+  <div class="print-box">
+    <strong>B. Para Pahlawan Daerahku</strong><br>
+    • <strong>Syarat Pahlawan Nasional:</strong> (1) Berjuang melawan penjajahan di wilayah NKRI; (2) Gugur/meninggal demi membela bangsa dan negara; (3) Melakukan tindakan kepahlawanan atau karya luar biasa bagi kemajuan NKRI.<br>
+    • <strong>Contoh Tokoh:</strong> Laksamana Malahayati (Aceh), Abdoel Moeis &amp; H.R. Rasuna Said (Sumatera Barat), Ki Hadjar Dewantara &amp; K.H. Ahmad Dahlan (Yogyakarta), Mohammad Toha (Bandung), Pangeran Antasari (Kalimantan Selatan), I Gusti Ngurah Rai (Bali), M. Zainuddin Abdul Madjid (NTB), Prof. Dr. W.Z. Johannes (NTT), Sam Ratulangi (Sulawesi Utara), Pattimura &amp; Johannes Leimena (Maluku), Silas Papare (Papua), serta Drs. H. Mohammad Hatta (Bapak Proklamator &amp; Bapak Koperasi).
+  </div>
+  <div class="print-box">
+    <strong>C. Jejak Mereka di Masa Kini</strong><br>
+    • <strong>Deklarasi Djuanda (1957):</strong> Dicetuskan Ir. H. Djuanda; menyatukan laut antarpulau sebagai wilayah kedaulatan Indonesia (sebelumnya hanya 3 mil tiap pulau) dan diakui PBB tahun 1982.<br>
+    • <strong>Semboyan Tut Wuri Handayani:</strong> Dicetuskan Ki Hadjar Dewantara; guru/pemimpin memberi dorongan dan motivasi bagi murid.<br>
+    • <strong>Puskesmas:</strong> Digagas Dr. Johannes Leimena agar layanan kesehatan dekat dengan masyarakat.<br>
+    • <strong>Cara Menghargai Jasa Pahlawan:</strong> Belajar sungguh-sungguh, meneladani sikap pahlawan, menjaga persatuan antarsuku, mengikuti upacara Hari Pahlawan (10 November), mendoakan pahlawan, mengenal nama jalan/gedung pahlawan, serta mempelajari kisah perjuangan pahlawan.
+  </div>
+  <div class="print-watermark" id="printWatermarkText">Dibuat oleh Siti Sundari, M.Pd. – SMPN 2 Ganeas</div>
+</div>
+
+<script>
+// ==================== 1. STATE & IDENTITY MANAGEMENT ====================
+const state = {
+  completed: {
+    'sub-a': false,
+    'sub-b': false,
+    'sub-c': false,
+    'latihan': false,
+    'uji': false
+  },
+  teacher: 'Siti Sundari, M.Pd.',
+  school: 'SMPN 2 Ganeas'
+};
+
+function loadSavedState() {
+  try {
+    const savedId = JSON.parse(localStorage.getItem('ipas_bab3_identity'));
+    if (savedId && savedId.teacher && savedId.school) {
+      state.teacher = savedId.teacher;
+      state.school = savedId.school;
+    }
+    const savedProg = JSON.parse(localStorage.getItem('ipas_bab3_progress'));
+    if (savedProg) {
+      Object.assign(state.completed, savedProg);
+    }
+  } catch (e) {}
+  updateWatermarkUI();
+  updateProgressUI();
+}
+
+function updateWatermarkUI() {
+  const text = `Dibuat oleh ${state.teacher} – ${state.school}`;
+  document.getElementById('watermarkDisplay').textContent = text;
+  document.getElementById('printWatermarkText').textContent = text;
+}
+
+function openIdentityModal() {
+  document.getElementById('inputTeacherName').value = state.teacher;
+  document.getElementById('inputSchoolName').value = state.school;
+  document.getElementById('identityModal').classList.add('open');
+}
+
+function closeIdentityModal() {
+  document.getElementById('identityModal').classList.remove('open');
+}
+
+function saveIdentity() {
+  const t = document.getElementById('inputTeacherName').value.trim();
+  const s = document.getElementById('inputSchoolName').value.trim();
+  if (t && s) {
+    state.teacher = t;
+    state.school = s;
+    try {
+      localStorage.setItem('ipas_bab3_identity', JSON.stringify({ teacher: t, school: s }));
+    } catch (e) {}
+    updateWatermarkUI();
+    closeIdentityModal();
+  } else {
+    alert('Mohon isi Nama Guru dan Nama Sekolah terlebih dahulu.');
+  }
+}
+
+function markComplete(key) {
+  state.completed[key] = true;
+  try {
+    localStorage.setItem('ipas_bab3_progress', JSON.stringify(state.completed));
+  } catch (e) {}
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const keys = Object.keys(state.completed);
+  const doneCount = keys.filter(k => state.completed[k]).length;
+  const pct = Math.round((doneCount / keys.length) * 100);
+  document.getElementById('globalProgressFill').style.width = pct + '%';
+  document.getElementById('globalProgressText').textContent = pct + '%';
+
+  keys.forEach(k => {
+    const pill = document.getElementById('pill-' + k);
+    if (pill) {
+      if (state.completed[k]) pill.classList.add('completed');
+      else pill.classList.remove('completed');
+    }
+  });
+
+  if (state.completed['sub-a']) {
+    const b = document.getElementById('btnDoneSubA');
+    if (b) b.textContent = '✅ Subbab A Sudah Selesai';
+  }
+  if (state.completed['sub-b']) {
+    const b = document.getElementById('btnDoneSubB');
+    if (b) b.textContent = '✅ Subbab B Sudah Selesai';
+  }
+  if (state.completed['sub-c']) {
+    const b = document.getElementById('btnDoneSubC');
+    if (b) b.textContent = '✅ Subbab C Sudah Selesai';
+  }
+}
+
+// ==================== 2. NAVIGATION ====================
+function switchView(viewName) {
+  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+
+  const target = document.getElementById('view-' + viewName);
+  const pill = document.getElementById('pill-' + viewName);
+  if (target) target.classList.add('active');
+  if (pill) pill.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== 3. HOME: INTERACTIVE CONCEPT MAP ====================
+const conceptBranches = [
+  '<strong>Cabang 1 – Perjuangan Pahlawan:</strong> Meliputi pemahaman tentang tujuan perjuangan mengusir penjajah dari bumi Nusantara, bentuk-bentuk perjuangan (perlawanan bersenjata, pendidikan, organisasi, dan diplomasi), serta pengenalan tokoh-tokoh pahlawan daerah setempat.',
+  '<strong>Cabang 2 – Dampak Bagi Kehidupan Sosial Budaya:</strong> Perjuangan para pahlawan membawa perubahan besar dari masa penjajahan ke masa kini pada empat bidang utama: <em>pola ekonomi masyarakat, kehidupan sosial, perkembangan budaya, dan peningkatan akses pendidikan</em>.',
+  '<strong>Cabang 3 – Inspirasi dari Pahlawan:</strong> Nilai-nilai kepahlawanan (berani, pantang menyerah, rela berkorban, cinta tanah air) serta jasa nyata pahlawan bagi kemajuan daerah dan bangsa yang harus kita teladani dalam kehidupan sehari-hari.'
+];
+
+function showConceptBranch(idx, el) {
+  document.querySelectorAll('.cmap-node').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('cmapDetailBox').innerHTML = conceptBranches[idx];
+}
+
+// ==================== 4. SUBBAB A INTERACTIONS ====================
+const criticsData = [
+  '<strong>Eduard Douwes Dekker (Nama Pena: Multatuli):</strong> Pernah tinggal di Banten sebagai pegawai pemerintah Belanda. Ia menyaksikan langsung penderitaan rakyat Banten akibat tanam paksa, lalu menulis buku terkenal berjudul <em>Max Havelaar</em> yang membongkar ketidakadilan tanam paksa kepada publik Eropa.',
+  '<strong>Conrad Theodore Van Deventer:</strong> Seorang politisi dan ahli hukum Belanda yang menulis artikel bahwa Belanda memiliki <em>hutang kehormatan</em> (<em>eereschuld</em>) kepada rakyat Hindia Belanda sehingga wajib membalas budi melalui peningkatan kesejahteraan rakyat.',
+  '<strong>Pieter Brooshooft:</strong> Seorang wartawan dan sastrawan asal Belanda yang melakukan perjalanan keliling Pulau Jawa pada tahun 1887. Ia mendokumentasikan kondisi memprihatinkan rakyat pribumi akibat tanam paksa dan menyampaikan laporan kritik kepada 12 politisi Belanda.'
+];
+
+function selectCritic(idx, el) {
+  document.querySelectorAll('.critic-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('criticDetailBox').innerHTML = criticsData[idx];
+}
+
+function toggleEra(mode) {
+  const btnOld = document.getElementById('btnEraOld');
+  const btnNow = document.getElementById('btnEraNow');
+  const box = document.getElementById('eraComparisonBox');
+
+  if (mode === 'old') {
+    btnOld.classList.add('active');
+    btnNow.classList.remove('active');
+    box.innerHTML = `
+      <table class="styled-table">
+        <thead><tr><th>Bidang</th><th>Kondisi Rakyat Pada Masa Penjajahan</th><th>Penyebab Utama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ekonomi</strong></td><td>Banyak rakyat bekerja sebagai buruh/pekerja paksa dengan upah sangat rendah atau tanpa upah.</td><td>Pemerintahan dan sumber daya alam dikuasai serta diatur oleh penjajah Belanda.</td></tr>
+          <tr><td><strong>Pendidikan</strong></td><td>Sebagian besar rakyat pribumi tidak dapat bersekolah dan buta huruf.</td><td>Penjajah membatasi akses pendidikan hanya untuk golongan bangsawan dan Belanda.</td></tr>
+          <tr><td><strong>Budaya</strong></td><td>Penggunaan bahasa persatuan dibatasi dan kesenian daerah diawasi ketat.</td><td>Penjajah khawatir persatuan budaya membangkitkan perlawanan nasional.</td></tr>
+        </tbody>
+      </table>`;
+  } else {
+    btnNow.classList.add('active');
+    btnOld.classList.remove('active');
+    box.innerHTML = `
+      <table class="styled-table">
+        <thead><tr><th>Bidang</th><th>Kondisi Rakyat Pada Masa Kemerdekaan (Kini)</th><th>Dampak Perjuangan Pahlawan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ekonomi</strong></td><td>Masyarakat bebas memilih pekerjaan, berwirausaha, dan mengelola sumber daya negeri sendiri.</td><td>Kemerdekaan membebaskan bangsa dari sistem tanam paksa dan monopoli asing.</td></tr>
+          <tr><td><strong>Pendidikan</strong></td><td>Seluruh anak Indonesia (laki-laki maupun perempuan) berhak bersekolah setinggi mungkin.</td><td>Perjuangan tokoh pendidikan seperti Ki Hadjar Dewantara dan H.R. Rasuna Said.</td></tr>
+          <tr><td><strong>Budaya</strong></td><td>Bahasa Indonesia menjadi bahasa persatuan dan budaya daerah dilestarikan dengan bangga.</td><td>Semangat persatuan Sumpah Pemuda dan pengorbanan para pahlawan daerah.</td></tr>
+        </tbody>
+      </table>`;
+  }
+}
+
+// ==================== 5. SUBBAB B HEROES DATA & RENDER ====================
+const heroesList = [
+  {
+    name: 'Laksamana Malahayati',
+    origin: 'Aceh',
+    region: 'sumatera',
+    color: '#dc2626',
+    short: 'Laksamana wanita pertama Indonesia penghalau armada Belanda.',
+    detail: 'Laksamana Malahayati adalah laksamana wanita pertama Indonesia asal Aceh yang gagah berani menghalau armada laut Belanda pimpinan Cornelis de Houtman pada abad ke-16 di perairan Aceh. Beliau dinobatkan sebagai Pahlawan Nasional pada tahun 2017.'
+  },
+  {
+    name: 'Abdoel Moeis',
+    origin: 'Bukittinggi, Sumatera Barat',
+    region: 'sumatera',
+    color: '#b91c1c',
+    short: 'Sastrawan, politikus, wartawan & Pahlawan Nasional pertama.',
+    detail: 'Seorang sastrawan, politikus, dan wartawan asal Bukittinggi, Sumatera Barat yang memperjuangkan kemerdekaan Indonesia melalui karya tulisan tajam dan organisasi pergerakan. Beliau tercatat sebagai Pahlawan Nasional Indonesia yang pertama.'
+  },
+  {
+    name: 'H. R. Rasuna Said',
+    origin: 'Sumatera Barat',
+    region: 'sumatera',
+    color: '#be185d',
+    short: 'Pejuang kesetaraan pendidikan perempuan & pendiri Sekolah Putri.',
+    detail: 'Seorang guru, politikus, dan aktivis perjuangan kemerdekaan Indonesia dari Sumatera Barat. Beliau mendorong kesetaraan pendidikan bagi perempuan, mendirikan Sekolah Putri di Padang Panjang, dan aktif merumuskan kebijakan negara di awal kemerdekaan.'
+  },
+  {
+    name: 'Ki Hadjar Dewantara',
+    origin: 'Yogyakarta',
+    region: 'jawa',
+    color: '#1d4ed8',
+    short: 'Pendiri Taman Siswa & Bapak Pendidikan Nasional Indonesia.',
+    detail: 'Pendiri perguruan Taman Siswa yang memperjuangkan hak pendidikan bagi seluruh rakyat pribumi. Beliau mencetuskan semboyan "Tut Wuri Handayani" dan dijuluki Bapak Pendidikan Indonesia.'
+  },
+  {
+    name: 'K.H. Ahmad Dahlan',
+    origin: 'Yogyakarta',
+    region: 'jawa',
+    color: '#047857',
+    short: 'Pendiri organisasi Muhammadiyah di bidang sosial dan pendidikan.',
+    detail: 'Ulama dan pahlawan nasional pendiri organisasi Islam Muhammadiyah yang bergerak aktif memajukan bidang pendidikan dan pelayanan sosial masyarakat. Kisah perjuangannya diangkat dalam film "Sang Pencerah".'
+  },
+  {
+    name: 'Muhammad Toha',
+    origin: 'Bandung, Jawa Barat',
+    region: 'jawa',
+    color: '#c2410c',
+    short: 'Pejuang muda pemberani dalam peristiwa Bandung Lautan Api.',
+    detail: 'Pahlawan asal Bandung yang menunjukkan keberanian luar biasa mempertahankan Kota Bandung dari serangan tentara sekutu dan penjajah Belanda, mewariskan semangat juang bagi generasi muda.'
+  },
+  {
+    name: 'Pangeran Antasari',
+    origin: 'Banjar, Kalimantan Selatan',
+    region: 'kalimantan',
+    color: '#b45309',
+    short: 'Pemimpin Perang Banjar yang mempersatukan suku-suku Dayak.',
+    detail: 'Pemimpin Perang Banjar yang berhasil mempersatukan suku-suku Dayak di Kalimantan Selatan untuk berjuang mengangkat senjata menyerang benteng-benteng utama pertahanan Belanda.'
+  },
+  {
+    name: 'I Gusti Ngurah Rai',
+    origin: 'Bali',
+    region: 'nusatenggara',
+    color: '#dc2626',
+    short: 'Pemimpin pasukan Ciung Wanara & penggagas Puputan Margarana.',
+    detail: 'Mendirikan dan memimpin Tentara Keamanan Rakyat (TKR) Sunda Kecil, menggagas strategi perang habis-habisan (Puputan Margarana), serta memimpin pasukan Ciung Wanara melawan Belanda di Bali.'
+  },
+  {
+    name: 'M. Zainuddin Abdul Madjid',
+    origin: 'Nusa Tenggara Barat',
+    region: 'nusatenggara',
+    color: '#0f766e',
+    short: 'Pendiri Nahdlatul Wathan & pembentuk Laskar Al-Mujahidin.',
+    detail: 'Pendiri Nahdlatul Wathan (organisasi terbesar di NTB), menjadikan madrasah yang dipimpinnya sebagai pusat pergerakan nasional rakyat NTB, serta membentuk Laskar Al-Mujahidin untuk mempertahankan kemerdekaan.'
+  },
+  {
+    name: 'Prof. Dr. W. Z. Johannes',
+    origin: 'Pulau Rote, NTT',
+    region: 'nusatenggara',
+    color: '#1e40af',
+    short: 'Dokter pengajar STOVIA & ahli radiologi pertama di Indonesia.',
+    detail: 'Dokter dan pengajar di sekolah kedokteran STOVIA asal Pulau Rote, Nusa Tenggara Timur. Beliau merupakan ahli radiologi pertama di Indonesia yang berjasa besar memajukan dunia kesehatan dan kedokteran Indonesia.'
+  },
+  {
+    name: 'Sam Ratulangi',
+    origin: 'Tondano, Sulawesi Utara',
+    region: 'sulawesi',
+    color: '#4338ca',
+    short: 'Doktor ilmu pasti pertama, anggota PPKI & pejuang diplomasi.',
+    detail: 'Tokoh pendidikan dan politik asal Tondano, Sulawesi Utara yang aktif memperjuangkan kemerdekaan di forum internasional, anggota PPKI yang menyebarkan berita proklamasi di Sulawesi, serta doktor ilmu pasti pertama di Indonesia.'
+  },
+  {
+    name: 'Pattimura & Johannes Leimena',
+    origin: 'Maluku',
+    region: 'malukupapua',
+    color: '#991b1b',
+    short: 'Pattimura memimpin perang 1817; Leimena penggagas Puskesmas.',
+    detail: 'Dari Maluku lahir Kapitan Pattimura yang memimpin perlawanan rakyat Maluku melawan Belanda tahun 1817, serta Dr. Johannes Leimena (dokter & politisi) yang menggagas pendirian Puskesmas di seluruh Indonesia.'
+  },
+  {
+    name: 'Silas Papare',
+    origin: 'Papua',
+    region: 'malukupapua',
+    color: '#15803d',
+    short: 'Pejuang penyatuan Irian (Papua) ke pangkuan NKRI.',
+    detail: 'Pahlawan nasional asal Papua yang gigih memperjuangkan penyatuan Irian (Papua) dengan Indonesia, mendirikan Badan Perjuangan Irian di Yogyakarta, dan menjadi delegasi Indonesia dalam konferensi di New York.'
+  }
+];
+
+function renderHeroes(regionFilter) {
+  const container = document.getElementById('heroCardsContainer');
+  const filtered = regionFilter === 'all'
+    ? heroesList
+    : heroesList.filter(h => h.region === regionFilter);
+
+  container.innerHTML = filtered.map((h, i) => `
+    <div class="hero-item" onclick="openHeroModal('${h.name.replace(/'/g, "\\'")}')">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <svg width="42" height="42" viewBox="0 0 42 42">
+          <circle cx="21" cy="21" r="20" fill="${h.color}" fill-opacity="0.14" stroke="${h.color}" stroke-width="2"/>
+          <circle cx="21" cy="16" r="6.5" fill="${h.color}"/>
+          <path d="M10 34 C10 26, 32 26, 32 34" fill="${h.color}"/>
+        </svg>
+        <div>
+          <span class="hero-region">${h.origin}</span>
+          <h4 style="font-size:0.98rem; color:#111827; line-height:1.25;">${h.name}</h4>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:6px;">${h.short}</p>
+      <span style="font-size:0.8rem; font-weight:700; color:var(--secondary);">Lihat Kisah Perjuangan →</span>
+    </div>
+  `).join('');
+}
+
+function filterHeroes(region, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHeroes(region);
+}
+
+function openHeroModal(heroName) {
+  const h = heroesList.find(item => item.name === heroName);
+  if (!h) return;
+  document.getElementById('heroModalContent').innerHTML = `
+    <span class="hero-region">${h.origin}</span>
+    <h2 class="card-title" style="margin-top:4px;">🎖️ ${h.name}</h2>
+    <p style="margin-top:10px; font-size:0.98rem;">${h.detail}</p>
+    <div style="text-align:right; margin-top:18px;">
+      <button class="btn btn-primary" onclick="document.getElementById('heroModal').classList.remove('open')">Tutup</button>
+    </div>
+  `;
+  document.getElementById('heroModal').classList.add('open');
+}
+
+// ==================== 6. SUBBAB C INTERACTIONS ====================
+function toggleSeaMap(mode) {
+  const bBefore = document.getElementById('btnSeaBefore');
+  const bAfter = document.getElementById('btnSeaAfter');
+  const gBefore = document.getElementById('seaBeforeGroup');
+  const gAfter = document.getElementById('seaAfterGroup');
+  const cap = document.getElementById('seaMapCaption');
+
+  if (mode === 'before') {
+    bBefore.classList.add('active');
+    bAfter.classList.remove('active');
+    gBefore.style.display = 'block';
+    gAfter.style.display = 'none';
+    cap.textContent = 'Kondisi Sebelum 1957: Batas laut tiap pulau hanya 3 mil dari garis pantai.';
+  } else {
+    bAfter.classList.add('active');
+    bBefore.classList.remove('active');
+    gAfter.style.display = 'block';
+    gBefore.style.display = 'none';
+    cap.textContent = 'Sesudah Deklarasi Djuanda (1957): Laut di antara pulau-pulau menyatukan wilayah kedaulatan Indonesia.';
+  }
+}
+
+function updateActionCount() {
+  const checks = document.querySelectorAll('#heroActionChecklist input[type="checkbox"]');
+  const checked = Array.from(checks).filter(c => c.checked).length;
+  const fb = document.getElementById('actionFeedback');
+  if (checked === 0) {
+    fb.textContent = '';
+  } else if (checked < 7) {
+    fb.textContent = `Hebat! Kamu sudah berkomitmen menjalankan ${checked} dari 7 cara menghargai jasa pahlawan.`;
+  } else {
+    fb.textContent = '🌟 Luar biasa! Kamu telah mencentang seluruh 7 aksi nyata menghargai jasa pahlawan!';
+  }
+}
+
+// ==================== 7. LATIHAN TERBIMBING (6 TAHAP) ====================
+const guidedData = [
+  {
+    step: 'Tahap 1 • Masa Penjajahan',
+    question: 'Pada masa penerapan Sistem Tanam Paksa (Cultuurstelsel), berapa persen hasil panen tanaman ekspor yang wajib diserahkan rakyat kepada pemerintah Hindia Belanda?',
+    hint: 'Ingat kembali aturan Cultuurstelsel di Subbab A: rakyat menanam kopi, teh, nila, atau kakao dan menyerahkan seperlima bagian hasilnya.',
+    options: ['10% dari hasil panen', '20% dari hasil panen', '50% dari hasil panen', '75% dari hasil panen'],
+    answer: 1,
+    explanation: 'Tepat sekali! Dalam kebijakan Sistem Tanam Paksa (Cultuurstelsel), rakyat wajib menanam tanaman ekspor (kopi, teh, nila, kakao) dan menyerahkan 20% dari hasilnya kepada pemerintah Hindia Belanda.'
+  },
+  {
+    step: 'Tahap 2 • Politik Etis',
+    question: 'Kebijakan Politik Etis atau Trias Van Deventer terdiri atas tiga program utama untuk membalas budi kepada rakyat Hindia Belanda, yaitu ....',
+    hint: 'Tiga program tersebut berkaitan dengan pengairan sawah, sekolah rakyat, dan perpindahan penduduk.',
+    options: [
+      'Irigasi, Edukasi, dan Emigrasi',
+      'Industri, Perdagangan, dan Pelayaran',
+      'Tanam Paksa, Kerja Rodi, dan Pajak Tanah',
+      'Pertahanan, Kesehatan, dan Koperasi'
+    ],
+    answer: 0,
+    explanation: 'Benar! Trias Van Deventer terdiri dari Irigasi (membangun pengairan pertanian), Edukasi (membuka sekolah rakyat), dan Emigrasi (memindahkan penduduk Jawa-Madura ke Sumatra dan pulau lain).'
+  },
+  {
+    step: 'Tahap 3 • Pahlawan Nasional',
+    question: 'Tokoh pahlawan asal Yogyakarta yang mendirikan perguruan Taman Siswa serta mencetuskan semboyan pendidikan "Tut Wuri Handayani" adalah ....',
+    hint: 'Beliau dikenal dengan gelar Bapak Pendidikan Nasional Indonesia.',
+    options: ['Abdoel Moeis', 'Sam Ratulangi', 'Ki Hadjar Dewantara', 'K.H. Ahmad Dahlan'],
+    answer: 2,
+    explanation: 'Bagus sekali! Ki Hadjar Dewantara mendirikan sekolah Taman Siswa untuk memperjuangkan hak pendidikan rakyat dan mencetuskan semboyan "Tut Wuri Handayani".'
+  },
+  {
+    step: 'Tahap 4 • Wilayah Nusantara',
+    question: 'Sebelum tahun 1957, batas laut setiap pulau di Indonesia hanya 3 mil sehingga laut antarpulau dianggap laut internasional. Tokoh yang mencetuskan deklarasi untuk menyatukan wilayah laut antarpulau Indonesia adalah ....',
+    hint: 'Nama deklarasi tersebut diambil dari nama pencetusnya pada tahun 1957.',
+    options: ['Ir. H. Djuanda', 'Dr. Johannes Leimena', 'Silas Papare', 'I Gusti Ngurah Rai'],
+    answer: 0,
+    explanation: 'Tepat! Ir. H. Djuanda mencetuskan Deklarasi Djuanda pada tahun 1957 yang menegaskan bahwa laut di antara pulau-pulau Indonesia merupakan satu kesatuan wilayah kedaulatan NKRI.'
+  },
+  {
+    step: 'Tahap 5 • Jasa Kesehatan',
+    question: 'Saat ini masyarakat di tingkat kelurahan dan kecamatan dapat berobat dengan mudah di Puskesmas. Gagasan pendirian Puskesmas di Indonesia dicetuskan oleh ....',
+    hint: 'Beliau adalah seorang dokter dan politisi asal Maluku yang pernah menjabat Menteri Kesehatan.',
+    options: ['Prof. Dr. W. Z. Johannes', 'Dr. Johannes Leimena', 'Pangeran Antasari', 'Muhammad Toha'],
+    answer: 1,
+    explanation: 'Benar! Dr. Johannes Leimena menggagas pendirian Puskesmas (Pusat Kesehatan Masyarakat) agar layanan kesehatan dekat dan mudah dijangkau seluruh rakyat.'
+  },
+  {
+    step: 'Tahap 6 • Penerapan Sehari-hari',
+    question: 'Di kelas VI terdapat teman-teman yang berasal dari berbagai suku bangsa dan bahasa daerah yang berbeda. Sikap terbaik untuk meneladani perjuangan para pahlawan adalah ....',
+    hint: 'Ingat cara ke-3 menghargai jasa pahlawan: menjunjung tinggi persaudaraan antar suku bangsa.',
+    options: [
+      'Hanya berteman dengan teman yang satu suku saja',
+      'Menertawakan logat bahasa daerah teman yang berbeda',
+      'Saling menghormati perbedaan dan bekerja sama dengan rukun',
+      'Menolak mempelajari sejarah perjuangan daerah lain'
+    ],
+    answer: 2,
+    explanation: 'Luar biasa! Para pahlawan dari berbagai suku bahu-membahu merebut kemerdekaan. Kita menghargai jasa mereka dengan saling menghormati perbedaan dan menjaga persaudaraan.'
+  }
+];
+
+let currentGuidedIdx = 0;
+const guidedUserAnswers = new Array(guidedData.length).fill(null);
+
+function renderGuidedSteps() {
+  const bar = document.getElementById('guidedStepsBar');
+  bar.innerHTML = guidedData.map((item, idx) => {
+    const isAnswered = guidedUserAnswers[idx] !== null;
+    const cls = idx === currentGuidedIdx ? 'active' : (isAnswered ? 'answered-ok' : '');
+    return `<button class="step-dot ${cls}" onclick="goGuidedStep(${idx})">Tahap ${idx + 1} ${isAnswered ? '✓' : ''}</button>`;
+  }).join('');
+
+  const q = guidedData[currentGuidedIdx];
+  const userChoice = guidedUserAnswers[currentGuidedIdx];
+
+  let optionsHtml = q.options.map((opt, oIdx) => {
+    let cls = '';
+    if (userChoice !== null) {
+      if (oIdx === q.answer) cls = 'correct';
+      else if (oIdx === userChoice) cls = 'wrong';
+    }
+    const letter = String.fromCharCode(65 + oIdx);
+    return `<button class="option-btn ${cls}" onclick="answerGuided(${oIdx})"><strong>${letter}.</strong> <span>${opt}</span></button>`;
+  }).join('');
+
+  let feedbackHtml = '';
+  if (userChoice !== null) {
+    const isRight = userChoice === q.answer;
+    feedbackHtml = `
+      <div class="callout ${isRight ? 'green' : 'amber'}" style="margin-top:14px;">
+        <strong>${isRight ? '🎉 Jawabanmu Benar!' : '💡 Hampir Tepat! Mari Kita Cermati:'}</strong><br>
+        ${q.explanation}
+      </div>
+    `;
+  }
+
+  document.getElementById('guidedCardArea').innerHTML = `
+    <div style="border:2px solid #cbd5e1; border-radius:16px; padding:20px; background:#ffffff;">
+      <span class="section-tag blue">${q.step}</span>
+      <h3 style="margin:10px 0 12px; font-size:1.12rem; color:#111827;">${q.question}</h3>
+      <div style="margin-bottom:12px;">
+        <button class="btn btn-outline" style="padding:6px 12px; font-size:0.84rem;" onclick="toggleHint()">🔍 Lihat Petunjuk Pengerjaan</button>
+        <div id="guidedHintBox" style="display:none; margin-top:8px; padding:10px 14px; background:#fef3c7; border-radius:8px; font-size:0.9rem; color:#92400e;">
+          <strong>Petunjuk:</strong> ${q.hint}
+        </div>
+      </div>
+      <div class="option-list">${optionsHtml}</div>
+      ${feedbackHtml}
+      <div style="display:flex; justify-content:space-between; margin-top:16px;">
+        <button class="btn btn-outline" ${currentGuidedIdx === 0 ? 'disabled' : ''} onclick="goGuidedStep(${currentGuidedIdx - 1})">← Tahap Sebelumnya</button>
+        <button class="btn btn-secondary" ${currentGuidedIdx === guidedData.length - 1 ? 'disabled' : ''} onclick="goGuidedStep(${currentGuidedIdx + 1})">Tahap Berikutnya →</button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleHint() {
+  const box = document.getElementById('guidedHintBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+function goGuidedStep(idx) {
+  if (idx >= 0 && idx < guidedData.length) {
+    currentGuidedIdx = idx;
+    renderGuidedSteps();
+  }
+}
+
+function answerGuided(optIdx) {
+  guidedUserAnswers[currentGuidedIdx] = optIdx;
+  if (guidedUserAnswers.every(a => a !== null)) {
+    markComplete('latihan');
+  }
+  renderGuidedSteps();
+}
+
+// ==================== 8. UJI PEMAHAMAN (15 SOAL ACAK BERJENJANG) ====================
+const examQuestionBank = [
+  // --- TINGKAT MUDAH (5 SOAL) ---
+  {
+    id: 'm1',
+    diff: 'Mudah',
+    type: 'pg',
+    question: 'Hari Pahlawan Nasional di Indonesia diperingati setiap tanggal ....',
+    options: ['10 November', '17 Agustus', '2 Mei', '20 Mei'],
+    answer: '10 November',
+    explanation: 'Hari Pahlawan diperingati setiap tanggal 10 November untuk mengenang jasa dan pengorbanan para pahlawan dalam mempertahankan kemerdekaan Indonesia.'
+  },
+  {
+    id: 'm2',
+    diff: 'Mudah',
+    type: 'pg',
+    question: 'Buku terkenal berjudul "Max Havelaar" yang mengkritik penderitaan rakyat Banten akibat tanam paksa ditulis oleh ....',
+    options: ['Eduard Douwes Dekker (Multatuli)', 'Pieter Brooshooft', 'Conrad Theodore Van Deventer', 'Cornelis de Houtman'],
+    answer: 'Eduard Douwes Dekker (Multatuli)',
+    explanation: 'Eduard Douwes Dekker dengan nama pena Multatuli menulis buku Max Havelaar untuk menceritakan penderitaan rakyat Banten akibat sistem tanam paksa.'
+  },
+  {
+    id: 'm3',
+    diff: 'Mudah',
+    type: 'tf',
+    question: 'Benar atau Salah: Semboyan pendidikan Indonesia "Tut Wuri Handayani" dicetuskan oleh Ki Hadjar Dewantara yang berarti guru atau pemimpin memberikan dorongan dan motivasi kepada muridnya.',
+    answer: 'Benar',
+    explanation: 'Pernyataan tersebut BENAR. Ki Hadjar Dewantara mencetuskan semboyan Tut Wuri Handayani sebagai filosofi pendidikan yang memerdekakan.'
+  },
+  {
+    id: 'm4',
+    diff: 'Mudah',
+    type: 'pg',
+    question: 'Laksamana wanita pertama Indonesia asal Aceh yang berhasil menghalau armada laut Belanda pada abad ke-16 adalah ....',
+    options: ['Laksamana Malahayati', 'H. R. Rasuna Said', 'Cut Nyak Dien', 'Martha Christina Tiahahu'],
+    answer: 'Laksamana Malahayati',
+    explanation: 'Laksamana Malahayati berasal dari Aceh dan berjasa menghalau armada laut Belanda pimpinan Cornelis de Houtman pada abad ke-16.'
+  },
+  {
+    id: 'm5',
+    diff: 'Mudah',
+    type: 'short',
+    question: 'Isian Singkat: Fasilitas kesehatan tingkat kelurahan dan kecamatan yang digagas oleh Dr. Johannes Leimena agar dekat dengan masyarakat disebut ....',
+    acceptedAnswers: ['puskesmas', 'pusat kesehatan masyarakat'],
+    displayKey: 'Puskesmas (Pusat Kesehatan Masyarakat)',
+    explanation: 'Dr. Johannes Leimena menggagas pendirian Puskesmas (Pusat Kesehatan Masyarakat) sebagai garda terdepan layanan kesehatan masyarakat.'
+  },
+
+  // --- TINGKAT SEDANG (5 SOAL) ---
+  {
+    id: 's1',
+    diff: 'Sedang',
+    type: 'pg',
+    question: 'Kebijakan Politik Etis dalam bidang edukasi memberikan dampak besar bagi perjuangan bangsa Indonesia karena ....',
+    options: [
+      'Membuka akses pendidikan bagi pribumi sehingga melahirkan tokoh pergerakan nasional',
+      'Membebaskan seluruh rakyat Indonesia dari kewajiban membayar pajak',
+      'Memindahkan seluruh pabrik gula Belanda ke luar Pulau Jawa',
+      'Menjadikan bahasa Belanda sebagai satu-satunya bahasa sehari-hari'
+    ],
+    answer: 'Membuka akses pendidikan bagi pribumi sehingga melahirkan tokoh pergerakan nasional',
+    explanation: 'Melalui edukasi dalam Politik Etis, rakyat pribumi mulai belajar membaca dan menempuh pendidikan, yang menjadi tonggak awal lahirnya pergerakan nasional.'
+  },
+  {
+    id: 's2',
+    diff: 'Sedang',
+    type: 'match',
+    question: 'Menjodohkan: Pasangkan nama Pahlawan Nasional di sebelah kiri dengan asal daerahnya yang tepat di sebelah kanan!',
+    pairs: [
+      { left: 'Pangeran Antasari', right: 'Banjar, Kalimantan Selatan' },
+      { left: 'I Gusti Ngurah Rai', right: 'Bali' },
+      { left: 'Sam Ratulangi', right: 'Tondano, Sulawesi Utara' },
+      { left: 'Silas Papare', right: 'Papua' }
+    ],
+    explanation: 'Pangeran Antasari berasal dari Banjar (Kalimantan Selatan), I Gusti Ngurah Rai dari Bali, Sam Ratulangi dari Tondano (Sulawesi Utara), dan Silas Papare dari Papua.'
+  },
+  {
+    id: 's3',
+    diff: 'Sedang',
+    type: 'tf',
+    question: 'Benar atau Salah: Sebelum dicetuskannya Deklarasi Djuanda pada tahun 1957, lautan yang berada di antara pulau-pulau Indonesia sudah menjadi wilayah kedaulatan penuh Indonesia.',
+    answer: 'Salah',
+    explanation: 'Pernyataan tersebut SALAH. Sebelum tahun 1957, luas wilayah laut Indonesia hanya 3 mil dari tiap pulau sehingga laut di antara pulau-pulau dianggap laut internasional.'
+  },
+  {
+    id: 's4',
+    diff: 'Sedang',
+    type: 'pg',
+    question: 'Salah satu syarat seseorang dianugerahi gelar Pahlawan Nasional Indonesia berdasarkan ketentuan yang berlaku adalah ....',
+    options: [
+      'Berjuang melawan penjajahan di wilayah NKRI atau menghasilkan karya luar biasa bagi kemajuan bangsa',
+      'Pernah menempuh pendidikan tinggi di luar negeri selama sepuluh tahun',
+      'Memiliki kekayaan harta benda yang melimpah untuk dibangun gedung pemerintahan',
+      'Menjadi pemimpin pasukan perang di luar wilayah benua Asia'
+    ],
+    answer: 'Berjuang melawan penjajahan di wilayah NKRI atau menghasilkan karya luar biasa bagi kemajuan bangsa',
+    explanation: 'Syarat Pahlawan Nasional meliputi: berjuang melawan penjajahan di wilayah NKRI, gugur membela bangsa, atau menghasilkan prestasi/karya luar biasa bagi pembangunan dan kemajuan NKRI.'
+  },
+  {
+    id: 's5',
+    diff: 'Sedang',
+    type: 'short',
+    question: 'Isian Singkat: Julukan yang diberikan kepada Drs. H. Mohammad Hatta atas jasanya memajukan perekonomian rakyat bersama-sama adalah Bapak .... Indonesia.',
+    acceptedAnswers: ['koperasi', 'proklamator'],
+    displayKey: 'Koperasi (Bapak Koperasi Indonesia)',
+    explanation: 'Selain sebagai Bapak Proklamator, Bung Hatta dijuluki Bapak Koperasi Indonesia karena kepeduliannya terhadap kesejahteraan ekonomi rakyat melalui koperasi.'
+  },
+
+  // --- TINGKAT SULIT (5 SOAL) ---
+  {
+    id: 'h1',
+    diff: 'Sulit',
+    type: 'pg',
+    question: 'Perhatikan pernyataan berikut:\n(1) Laut antarpulau menjadi jalur bebas kapal asing.\n(2) Keutuhan wilayah darat dan laut Nusantara terhubung menjadi satu kesatuan.\n(3) Batas wilayah laut tiap pulau menyempit menjadi 3 mil.\n(4) Kedaulatan dan keamanan wilayah perairan Indonesia semakin kuat.\nDampak positif Deklarasi Djuanda 1957 yang diakui PBB pada tahun 1982 ditunjukkan oleh nomor ....',
+    options: ['(2) dan (4)', '(1) dan (3)', '(1) dan (2)', '(3) dan (4)'],
+    answer: '(2) dan (4)',
+    explanation: 'Deklarasi Djuanda menegaskan laut antarpulau merupakan bagian dari kedaulatan Indonesia sehingga menyatukan pulau-pulau Nusantara dan memperkuat keamanan wilayah NKRI.'
+  },
+  {
+    id: 'h2',
+    diff: 'Sulit',
+    type: 'match',
+    question: 'Menjodohkan: Pasangkan tokoh berikut dengan bentuk perjuangan atau karya utamanya yang paling tepat!',
+    pairs: [
+      { left: 'H. R. Rasuna Said', right: 'Mendirikan Sekolah Putri & kesetaraan pendidikan perempuan' },
+      { left: 'Prof. Dr. W. Z. Johannes', right: 'Ahli radiologi pertama & pengajar kedokteran STOVIA' },
+      { left: 'M. Zainuddin Abdul Madjid', right: 'Mendirikan Nahdlatul Wathan & Laskar Al-Mujahidin' },
+      { left: 'Pieter Brooshooft', right: 'Wartawan Belanda pelapor kondisi rakyat Jawa tahun 1887' }
+    ],
+    explanation: 'H.R. Rasuna Said memperjuangkan pendidikan perempuan di Padang Panjang; Prof. Dr. W.Z. Johannes adalah ahli radiologi pertama; M. Zainuddin Abdul Madjid mendirikan Nahdlatul Wathan di NTB; dan Pieter Brooshooft melaporkan penderitaan rakyat Jawa.'
+  },
+  {
+    id: 'h3',
+    diff: 'Sulit',
+    type: 'pg',
+    question: 'Saat kuliah di Belanda, Mohammad Hatta mengubah organisasi mahasiswa Indische Vereeniging dari organisasi sosial menjadi gerakan politik perlawanan dan menerbitkan majalah Indonesia Merdeka. Mengapa langkah tersebut dianggap sangat strategis dalam perjuangan kemerdekaan?',
+    options: [
+      'Menyebarluaskan gagasan kemerdekaan Indonesia ke dunia internasional melalui tulisan',
+      'Mengumpulkan senjata modern untuk dikirimkan ke seluruh kerajaan Nusantara',
+      'Mengajak pemerintah Belanda menerapkan kembali sistem tanam paksa',
+      'Membubarkan seluruh sekolah rakyat yang didirikan melalui Politik Etis'
+    ],
+    answer: 'Menyebarluaskan gagasan kemerdekaan Indonesia ke dunia internasional melalui tulisan',
+    explanation: 'Kemampuan Bung Hatta menulis dalam berbagai bahasa asing membuat gagasan kemerdekaan Indonesia bergaung luas di Eropa dan membangkitkan semangat pemuda bangsa.'
+  },
+  {
+    id: 'h4',
+    diff: 'Sulit',
+    type: 'tf',
+    question: 'Benar atau Salah: Kebijakan emigrasi dalam Trias Van Deventer bertujuan memindahkan penduduk dari Pulau Sumatra ke Pulau Jawa agar Pulau Jawa semakin ramai dan maju.',
+    answer: 'Salah',
+    explanation: 'Pernyataan tersebut SALAH. Kebijakan emigrasi justru memindahkan sebagian penduduk dari Pulau Jawa dan Madura (yang padat) ke Pulau Sumatra dan pulau-pulau lainnya.'
+  },
+  {
+    id: 'h5',
+    diff: 'Sulit',
+    type: 'pg',
+    question: 'Di lingkungan tempat tinggalmu terdapat jalan bernama "Jl. Ir. H. Djuanda" dan "Puskesmas". Tindakan pelajar kelas VI yang paling mencerminkan penghayatan terhadap makna sejarah di balik kedua nama tersebut adalah ....',
+    options: [
+      'Mencari tahu jasa tokoh di balik nama jalan tersebut serta ikut menjaga kebersihan fasilitas umum',
+      'Menganggap nama jalan hanyalah tulisan biasa tanpa perlu mengetahui sejarahnya',
+      'Hanya menghormati pahlawan yang berasal dari suku yang sama dengan keluarga sendiri',
+      'Menunggu peringatan 10 November saja untuk belajar dengan sungguh-sungguh'
+    ],
+    answer: '(1) Mencari tahu jasa tokoh di balik nama jalan tersebut serta ikut menjaga kebersihan fasilitas umum',
+    optionOverrides: [
+      'Mencari tahu jasa tokoh di balik nama jalan tersebut serta ikut menjaga kebersihan fasilitas umum',
+      'Menganggap nama jalan hanyalah tulisan biasa tanpa perlu mengetahui sejarahnya',
+      'Hanya menghormati pahlawan yang berasal dari suku yang sama dengan keluarga sendiri',
+      'Menunggu peringatan 10 November saja untuk belajar dengan sungguh-sungguh'
+    ],
+    explanation: 'Mengenal nama jalan dan bangunan bersejarah serta menjaga fasilitas publik warisan perjuangan pahlawan adalah wujud nyata menghargai jasa pahlawan di masa kini.'
+  }
+];
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let activeExamQuestions = [];
+let examSubmitted = false;
+
+function initExam(scrollTop = false) {
+  examSubmitted = false;
+  document.getElementById('examResultArea').innerHTML = '';
+  document.getElementById('examSubmitBar').style.display = 'block';
+
+  // Deep clone & shuffle questions + options
+  activeExamQuestions = shuffleArray(examQuestionBank).map((q, index) => {
+    const cloned = JSON.parse(JSON.stringify(q));
+    cloned.displayNum = index + 1;
+    if (cloned.type === 'pg') {
+      const opts = cloned.optionOverrides || cloned.options;
+      cloned.shuffledOptions = shuffleArray(opts);
+    } else if (cloned.type === 'match') {
+      cloned.shuffledRights = shuffleArray(cloned.pairs.map(p => p.right));
+    }
+    return cloned;
+  });
+
+  renderExamQuestions();
+  if (scrollTop) {
+    document.getElementById('view-uji').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function renderExamQuestions() {
+  const container = document.getElementById('examQuestionsArea');
+  container.innerHTML = activeExamQuestions.map((q, qIdx) => {
+    const diffClass = q.diff === 'Mudah' ? 'diff-mudah' : (q.diff === 'Sedang' ? 'diff-sedang' : 'diff-sulit');
+    const typeLabel = q.type === 'pg' ? 'Pilihan Ganda' : (q.type === 'tf' ? 'Benar / Salah' : (q.type === 'match' ? 'Menjodohkan' : 'Isian Singkat'));
+
+    let inputHtml = '';
+    if (q.type === 'pg') {
+      inputHtml = `<div class="option-list">
+        ${q.shuffledOptions.map((opt, oIdx) => {
+          const letter = String.fromCharCode(65 + oIdx);
+          return `
+            <label class="option-btn" style="cursor:pointer;">
+              <input type="radio" name="exam_q_${qIdx}" value="${opt.replace(/"/g, '&quot;')}" style="margin-top:4px; accent-color:var(--secondary);">
+              <span><strong>${letter}.</strong> ${opt}</span>
+            </label>
+          `;
+        }).join('')}
+      </div>`;
+    } else if (q.type === 'tf') {
+      inputHtml = `<div class="grid-2" style="margin-top:12px;">
+        <label class="option-btn" style="cursor:pointer;">
+          <input type="radio" name="exam_q_${qIdx}" value="Benar" style="margin-top:4px; accent-color:var(--success);">
+          <span>✅ Benar</span>
+        </label>
+        <label class="option-btn" style="cursor:pointer;">
+          <input type="radio" name="exam_q_${qIdx}" value="Salah" style="margin-top:4px; accent-color:var(--primary);">
+          <span>❌ Salah</span>
+        </label>
+      </div>`;
+    } else if (q.type === 'match') {
+      inputHtml = `<div style="margin-top:12px;">
+        ${q.pairs.map((p, pIdx) => `
+          <div class="match-row">
+            <div style="font-weight:700; background:#f8fafc; padding:9px 12px; border-radius:8px; border:1px solid #e2e8f0;">${pIdx + 1}. ${p.left}</div>
+            <div>
+              <select class="match-select" id="exam_match_${qIdx}_${pIdx}">
+                <option value="">-- Pilih pasangan yang tepat --</option>
+                ${q.shuffledRights.map(r => `<option value="${r.replace(/"/g, '&quot;')}">${r}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+    } else if (q.type === 'short') {
+      inputHtml = `<div style="margin-top:12px;">
+        <input type="text" class="short-input" id="exam_short_${qIdx}" placeholder="Ketik jawaban singkatmu di sini...">
+      </div>`;
+    }
+
+    return `
+      <div class="quiz-question-box" id="qbox_${qIdx}">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <strong style="color:var(--secondary); font-size:0.95rem;">Soal ${q.displayNum} dari ${activeExamQuestions.length}</strong>
+          <div style="display:flex; gap:6px;">
+            <span class="diff-badge ${diffClass}">${q.diff}</span>
+            <span class="diff-badge" style="background:#e2e8f0; color:#334155;">${typeLabel}</span>
+          </div>
+        </div>
+        <div style="white-space:pre-line; font-weight:600; color:#111827;">${q.question}</div>
+        ${inputHtml}
+        <div id="qreview_${qIdx}"></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function gradeExam() {
+  let correctCount = 0;
+  let wrongCount = 0;
+  const diffStats = {
+    Mudah: { ok: 0, total: 0 },
+    Sedang: { ok: 0, total: 0 },
+    Sulit: { ok: 0, total: 0 }
+  };
+
+  activeExamQuestions.forEach((q, qIdx) => {
+    diffStats[q.diff].total++;
+    let isCorrect = false;
+    let userAnsDisplay = '(Tidak dijawab)';
+    let keyDisplay = '';
+
+    if (q.type === 'pg' || q.type === 'tf') {
+      const checked = document.querySelector(`input[name="exam_q_${qIdx}"]:checked`);
+      if (checked) {
+        userAnsDisplay = checked.value;
+        if (checked.value === q.answer) isCorrect = true;
+      }
+      keyDisplay = q.answer;
+    } else if (q.type === 'match') {
+      let pairOk = 0;
+      const userPairs = [];
+      q.pairs.forEach((p, pIdx) => {
+        const sel = document.getElementById(`exam_match_${qIdx}_${pIdx}`);
+        const val = sel ? sel.value : '';
+        userPairs.push(`${p.left} → ${val || '(kosong)'}`);
+        if (val === p.right) pairOk++;
+      });
+      userAnsDisplay = userPairs.join('; ');
+      keyDisplay = q.pairs.map(p => `${p.left} → ${p.right}`).join('; ');
+      if (pairOk === q.pairs.length) isCorrect = true;
+    } else if (q.type === 'short') {
+      const inp = document.getElementById(`exam_short_${qIdx}`);
+      const raw = inp ? inp.value.trim() : '';
+      if (raw) {
+        userAnsDisplay = raw;
+        const norm = raw.toLowerCase().replace(/\s+/g, ' ');
+        if (q.acceptedAnswers.some(acc => norm.includes(acc))) {
+          isCorrect = true;
+        }
+      }
+      keyDisplay = q.displayKey;
+    }
+
+    if (isCorrect) {
+      correctCount++;
+      diffStats[q.diff].ok++;
+    } else {
+      wrongCount++;
+    }
+
+    const qBox = document.getElementById(`qbox_${qIdx}`);
+    qBox.style.borderColor = isCorrect ? 'var(--success)' : 'var(--primary)';
+
+    const reviewDiv = document.getElementById(`qreview_${qIdx}`);
+    reviewDiv.innerHTML = `
+      <div class="callout ${isCorrect ? 'green' : 'amber'}" style="margin-top:12px; font-size:0.9rem;">
+        <strong>${isCorrect ? '✅ Benar!' : '❌ Kurang Tepat'}</strong><br>
+        <span><strong>Jawabanmu:</strong> ${userAnsDisplay}</span><br>
+        <span><strong>Kunci Jawaban:</strong> ${keyDisplay}</span><br>
+        <div style="margin-top:5px; color:#1f2937;"><strong>Pembahasan:</strong> ${q.explanation}</div>
+      </div>
+    `;
+  });
+
+  // Disable inputs after grading
+  document.querySelectorAll('#examQuestionsArea input, #examQuestionsArea select').forEach(el => {
+    el.disabled = true;
+  });
+
+  const finalScore = Math.round((correctCount / activeExamQuestions.length) * 100);
+  const studentName = document.getElementById('studentNameInput').value.trim() || 'Peserta Didik Kelas VI';
+
+  let predicate = '';
+  let advice = '';
+  if (finalScore >= 85) {
+    predicate = '🏆 Istimewa! Pejuang Cilik Teladan';
+    advice = 'Luar biasa! Pemahamanmu tentang sejarah perjuangan pahlawan dan dampaknya di masa kini sangat mendalam. Pertahankan semangat belajarmu!';
+  } else if (finalScore >= 70) {
+    predicate = '🌟 Hebat! Terus Melangkah Maju';
+    advice = 'Hasil yang sangat baik! Cermati kembali beberapa pembahasan soal di bawah untuk menyempurnakan pemahamanmu.';
+  } else {
+    predicate = '📚 Semangat Belajar & Terus Berlatih!';
+    advice = 'Jangan menyerah! Baca kembali rangkuman materi pada Subbab A, B, dan C, lalu klik tombol "Ulangi Uji Pemahaman" untuk mencoba soal yang diacak ulang.';
+  }
+
+  document.getElementById('examResultArea').innerHTML = `
+    <div class="score-hero">
+      <div style="font-weight:800; color:var(--secondary); margin-bottom:8px;">HASIL UJI PEMAHAMAN • ${studentName.toUpperCase()}</div>
+      <div class="score-circle">
+        <div class="score-number">${finalScore}</div>
+        <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">NILAI AKHIR</div>
+      </div>
+      <h2 style="color:#111827; margin-bottom:6px;">${predicate}</h2>
+      <p style="max-width:640px; margin:0 auto 14px;">${advice}</p>
+      <div class="grid-4" style="max-width:680px; margin:0 auto 16px;">
+        <div style="background:#ffffff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+          <div style="font-size:1.3rem; font-weight:900; color:var(--success);">${correctCount}</div>
+          <div style="font-size:0.8rem; font-weight:700;">Jawaban Benar</div>
+        </div>
+        <div style="background:#ffffff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+          <div style="font-size:1.3rem; font-weight:900; color:var(--primary);">${wrongCount}</div>
+          <div style="font-size:0.8rem; font-weight:700;">Jawaban Salah</div>
+        </div>
+        <div style="background:#ffffff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+          <div style="font-size:1.05rem; font-weight:800; color:#03543f;">Mudah: ${diffStats.Mudah.ok}/${diffStats.Mudah.total}</div>
+          <div style="font-size:0.8rem; font-weight:700; color:#92400e;">Sedang: ${diffStats.Sedang.ok}/${diffStats.Sedang.total}</div>
+        </div>
+        <div style="background:#ffffff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+          <div style="font-size:1.05rem; font-weight:800; color:#9b1c1c;">Sulit: ${diffStats.Sulit.ok}/${diffStats.Sulit.total}</div>
+          <div style="font-size:0.8rem; font-weight:700;">Total: ${activeExamQuestions.length} Soal</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="initExam(true)">🔄 Ulangi Uji Pemahaman (Acak Ulang Soal)</button>
+    </div>
+  `;
+
+  document.getElementById('examSubmitBar').style.display = 'none';
+  markComplete('uji');
+  document.getElementById('examResultArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+  loadSavedState();
+  toggleEra('old');
+  renderHeroes('all');
+  renderGuidedSteps();
+  initExam(false);
+});
+</script>
+</body>
+</html>
